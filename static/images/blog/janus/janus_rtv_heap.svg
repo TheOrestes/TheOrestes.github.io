@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img" aria-label="Two back buffers, the actual pixel memory, each described by one render target view stored side by side in a descriptor heap. Descriptor i lives at the heap start plus i times the increment size." font-family="Space Grotesk, Inter, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker></defs>
+<text x="20" y="28" fill="#c7d2fe" font-size="14" font-weight="700">Resources (the pixels)</text>
+<text x="400" y="28" fill="#c7d2fe" font-size="14" font-weight="700">RTV heap (the label cards)</text>
+<g font-size="13" fill="#e5e7eb">
+<rect x="20" y="50" width="200" height="62" rx="6" fill="#1e2433" stroke="#4b5563"/>
+<text x="120" y="76" text-anchor="middle" font-weight="700">Back buffer 0</text>
+<text x="120" y="96" text-anchor="middle" fill="#9ca3af" font-size="11">1280 x 720, R8G8B8A8</text>
+<rect x="20" y="140" width="200" height="62" rx="6" fill="#1e2433" stroke="#4b5563"/>
+<text x="120" y="166" text-anchor="middle" font-weight="700">Back buffer 1</text>
+<text x="120" y="186" text-anchor="middle" fill="#9ca3af" font-size="11">1280 x 720, R8G8B8A8</text>
+<rect x="400" y="50" width="160" height="62" rx="6" fill="#1e2433" stroke="#fbbf24"/>
+<text x="480" y="76" text-anchor="middle" font-weight="700">RTV 0</text>
+<text x="480" y="96" text-anchor="middle" fill="#9ca3af" font-size="11">start + 0 x increment</text>
+<rect x="560" y="50" width="160" height="62" rx="6" fill="#1e2433" stroke="#fbbf24"/>
+<text x="640" y="76" text-anchor="middle" font-weight="700">RTV 1</text>
+<text x="640" y="96" text-anchor="middle" fill="#9ca3af" font-size="11">start + 1 x increment</text>
+</g>
+<path d="M398,81 L222,81" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M640,114 C640,170 400,150 222,171" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="310" y="72" text-anchor="middle" fill="#fbbf24" font-size="11">describes</text>
+<text x="470" y="176" text-anchor="middle" fill="#fbbf24" font-size="11">describes</text>
+<text x="560" y="134" text-anchor="middle" fill="#9ca3af" font-size="11">same size each, set by the driver</text>
+<text x="380" y="240" text-anchor="middle" fill="#e5e7eb" font-size="13">The GPU never draws into a resource directly. It reads the card, and the card says where to draw and how.</text>
+<text x="380" y="260" text-anchor="middle" fill="#9ca3af" font-size="12">The increment size is vendor specific, so it is asked for and never hardcoded.</text>
+</svg>

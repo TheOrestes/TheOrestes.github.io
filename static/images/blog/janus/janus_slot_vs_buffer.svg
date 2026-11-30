@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="Each frame picks two independent things. The frame slot, chosen by the CPU, selects the allocator and the saved fence value. The back buffer index, chosen by the swapchain, selects the image, its render target view and the barrier target." font-family="Space Grotesk, Inter, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#fbbf24"/></marker></defs>
+<g font-size="13" fill="#e5e7eb">
+<rect x="20" y="110" width="150" height="70" rx="6" fill="#1e2433" stroke="#fbbf24"/>
+<text x="95" y="140" text-anchor="middle" font-weight="700">RenderFrame</text>
+<text x="95" y="160" text-anchor="middle" fill="#9ca3af" font-size="11">one frame</text>
+
+<text x="300" y="24" fill="#c7d2fe" font-size="14" font-weight="700">Frame slot</text>
+<text x="300" y="42" fill="#9ca3af" font-size="11">chosen by me, G_uiFrameIndex</text>
+<rect x="300" y="54" width="200" height="40" rx="6" fill="#1e2433" stroke="#4b5563"/>
+<text x="400" y="79" text-anchor="middle">command allocator [slot]</text>
+<rect x="300" y="104" width="200" height="40" rx="6" fill="#1e2433" stroke="#4b5563"/>
+<text x="400" y="129" text-anchor="middle">saved fence value [slot]</text>
+
+<text x="300" y="190" fill="#c7d2fe" font-size="14" font-weight="700">Back buffer</text>
+<text x="300" y="208" fill="#9ca3af" font-size="11">chosen by the swapchain, GetCurrentBackBufferIndex()</text>
+<rect x="300" y="220" width="200" height="30" rx="6" fill="#1e2433" stroke="#4b5563"/>
+<text x="400" y="240" text-anchor="middle">the image + barrier target</text>
+<rect x="300" y="256" width="200" height="30" rx="6" fill="#1e2433" stroke="#4b5563"/>
+<text x="400" y="276" text-anchor="middle">its RTV descriptor</text>
+</g>
+<path d="M172,130 C230,130 240,75 298,75" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M172,160 C230,160 240,235 298,235" fill="none" stroke="#fbbf24" stroke-width="1.6" marker-end="url(#ah)"/>
+<text x="560" y="84" fill="#9ca3af" font-size="12">answers: has the GPU finished</text>
+<text x="560" y="102" fill="#9ca3af" font-size="12">with this tray?</text>
+<text x="560" y="236" fill="#9ca3af" font-size="12">answers: which image is</text>
+<text x="560" y="254" fill="#9ca3af" font-size="12">mine to draw into?</text>
+</svg>
