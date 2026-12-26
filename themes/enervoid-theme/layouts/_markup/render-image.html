@@ -22,7 +22,10 @@
   {{- $c = $c | replaceRE `id="([^"]+)"` (printf `id="%s-$1"` $k) -}}
   {{- $c = $c | replaceRE `url\(#([^)]+)\)` (printf `url(#%s-$1)` $k) -}}
   {{- $c = $c | replaceRE `href="#([^"]+)"` (printf `href="#%s-$1"` $k) -}}
+  {{- $kf := delimit (findRE `@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}` $c) "" -}}
+  {{- $c = $c | replaceRE `@keyframes[^{]+\{(?:[^{}]*\{[^{}]*\})*\s*\}` "" -}}
   {{- $c = $c | replaceRE `(?s)<style>(.*?)</style>` (printf `<style>.%s{$1}</style>` $k) -}}
+  {{- $c = replace $c "<style>" (printf "<style>%s" $kf) 1 -}}
   {{- $c = $c | replaceRE `font-family:\s*system-ui[^;"}]*` "font-family:var(--font-display)" -}}
   {{- $c = $c | replaceRE `font-family:\s*ui-monospace[^;"}]*` "font-family:var(--font-code)" -}}
   {{- $c = $c | replaceRE `font-family="ui-monospace[^"]*"` `font-family="var(--font-code)"` -}}
