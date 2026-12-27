@@ -149,7 +149,7 @@ Both are sized from the back buffer itself, so the resize from post 04 needs not
 
 The PSO and root signature are built in `Pipeline::Init` after the shader compiler, and the compile-and-throw-away lines in Sandbox are gone. At shutdown they are released right after `WaitIdle`.
 
-<!-- IMAGE: the orange triangle on the blue window -->
+![The Janus window: one orange triangle on the dark blue clear colour.](/images/blog/janus/janus_triangle.png)
 
 ## What is still missing
 
