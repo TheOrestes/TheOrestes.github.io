@@ -36,8 +36,8 @@
 
     <div class="border border-[color:var(--line)] bg-[color:var(--surface)] rounded-sm p-5 sm:p-7">
 
-      <div class="md-content text-base sm:text-lg leading-relaxed text-gray-200">
-        {{ .Content }}
+      <div class="md-content post text-base sm:text-lg leading-relaxed text-gray-200">
+        {{ replaceRE "<p>\u00a0</p>" "" .Content | safeHTML }}
         {{ partial "series-disclaimer.html" . }}
       </div>
     </div>

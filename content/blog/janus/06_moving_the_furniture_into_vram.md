@@ -14,6 +14,8 @@ A discrete GPU has its own memory, VRAM, and it is very fast. The CPU cannot wri
 
 ![The CPU writes into an UPLOAD heap. The GPU reads across the slow PCIe bus from there, and reads its own DEFAULT heap in VRAM over a much wider path.](/images/blog/janus/janus_two_memories.svg)
 
+![The CPU writes into an UPLOAD heap. The GPU reads across the slow PCIe bus from there, and reads its own DEFAULT heap in VRAM over a much wider path.](/images/blog/janus/janus_two_memories_narrow.svg)
+
 &nbsp;
 
 D3D12 names the two places I care about:

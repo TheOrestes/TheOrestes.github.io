@@ -36,7 +36,7 @@ Each series is a working renderer built in public, with every post tied to a rea
 
 ## Brand Commitments
 
-Site name "The Pixel Dump". Tone is plain, technically confident, lightly self-deprecating (see the About page). Typefaces confirmed by the author: Space Grotesk for headings and numbers, Inter for body text, SUSE Mono for code.
+Site name "The Pixel Dump". Tone is plain, technically confident, lightly self-deprecating (see the About page). Typefaces confirmed by the author: Bricolage Grotesque for headings and numbers, Inter for body text, SUSE Mono for code, Atkinson Hyperlegible Next for diagram labels.
 
 ## Evidence on Hand
 

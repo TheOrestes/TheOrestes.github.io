@@ -1,5 +1,6 @@
 /* One place for colour and type.
-   Fonts: Inter for text, Space Grotesk for headings and every number,
+   Fonts: Inter for text, Bricolage Grotesque for headings and every number,
+   Atkinson Hyperlegible Next for diagram labels,
    SUSE Mono for code. Tailwind utilities in the templates still set layout,
    but colours below are tokens so a palette change is a one-file edit. */
 :root {
@@ -12,7 +13,8 @@
   --accent: #7aa7ff;
   --focus: #ffd166;
   --font-body: "Inter", system-ui, sans-serif;
-  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", sans-serif;
+  --font-diagram: "Atkinson Hyperlegible Next", "Inter", sans-serif;
   --font-code: "SUSE Mono", ui-monospace, monospace;
 }
 
@@ -189,3 +191,30 @@ h1:hover .anchor, h2:hover .anchor, h3:hover .anchor, h4:hover .anchor,
 .diagram-scroll { overflow-x: auto; }
 svg.diagram { display: block; width: 100%; height: auto; min-width: min(100%, 620px); }
 @media (max-width: 640px) { svg.diagram { min-width: 620px; } }
+
+/* Headings. */
+h1, h2, h3 { font-weight: 600; letter-spacing: 0 !important; }
+
+/* Diagram labels; code lines inside diagrams keep the code font. */
+svg.diagram text:not([font-family*="Mono"]) { font-family: var(--font-diagram); }
+
+/* Posts: paragraph rhythm (blog/single.html strips the &nbsp; spacers). */
+.post p { margin: 0 0 1.1em; }
+.post figure { margin-top: 1.5rem; margin-bottom: 2rem; }
+
+.uppercase { text-transform: none !important; letter-spacing: 0 !important; }
+article details summary { font-size: 0.95rem; font-family: var(--font-display); }
+.toc { font-size: 0.9rem !important; }
+
+#read-progress { height: 3px; background: linear-gradient(90deg, #3fae5a, #e3bc78, #d68d6e); }
+
+/* A diagram may be followed by a phone layout of itself, marked data-narrow. */
+figure:has(svg[data-narrow]) { display: none; }
+@media (max-width: 640px) {
+  figure:has(+ figure svg[data-narrow]),
+  figure:has(+ p + figure svg[data-narrow]),
+  figure:has(+ p + p + figure svg[data-narrow]) { display: none; }
+  figure:has(svg[data-narrow]) { display: block; }
+  svg.diagram[data-narrow] { min-width: 0; }
+  h1 { font-size: 1.6rem !important; }
+}
