@@ -37,6 +37,8 @@ The catch is the word "asks". `CopyBufferRegion` only records a command. The cop
 
 ![A timeline. The CPU fills the staging buffer, records and submits the copy, then waits. The GPU performs the copy later. Only after the fence is reached is the staging buffer released.](/images/blog/janus/janus_staging_upload.svg)
 
+![A timeline. The CPU fills the staging buffer, records and submits the copy, then waits. The GPU performs the copy later. Only after the fence is reached is the staging buffer released.](/images/blog/janus/janus_staging_upload_narrow.svg)
+
 ## Who hands out the memory
 
 A buffer has to live in a heap. The simple route is a committed resource, where every buffer gets a heap of its own. The thrifty route is to allocate a big heap and place many buffers inside it, which means tracking offsets and alignment yourself.
@@ -115,6 +117,8 @@ A buffer is just bytes. The GPU has to be told where each vertex starts and what
 
 ![A vertex is 20 bytes: 12 bytes of position at offset 0 and 8 bytes of UV at offset 12. The next vertex starts at byte 20.](/images/blog/janus/janus_vertex_bytes.svg)
 
+![A vertex is 20 bytes: 12 bytes of position at offset 0 and 8 bytes of UV at offset 12. The next vertex starts at byte 20.](/images/blog/janus/janus_vertex_bytes_narrow.svg)
+
 &nbsp;
 
 The description comes in two parts. The **input layout** says what the fields are, and it is baked into the PSO because it changes how vertex fetch is compiled:
@@ -149,6 +153,8 @@ pCommandList->DrawIndexedInstanced(_countof(G_arrIndices), 1, 0, 0, 0);
 A quad is two triangles, which is six corners, but only four different ones. An index buffer lets me store each vertex once and then list which to use:
 
 ![The index list 0, 1, 2, 0, 2, 3 builds a quad. The first three indices make the upper right triangle and the last three the lower left one.](/images/blog/janus/janus_indexed_quad.svg)
+
+![The index list 0, 1, 2, 0, 2, 3 builds a quad. The first three indices make the upper right triangle and the last three the lower left one.](/images/blog/janus/janus_indexed_quad_narrow.svg)
 
 &nbsp;
 

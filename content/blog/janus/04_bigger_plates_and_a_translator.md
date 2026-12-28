@@ -69,6 +69,8 @@ Post 03 had one function that built the RTV heap and fetched the buffers. A resi
 
 ![Resizing in order: wait for the GPU to go idle, release both back buffer references, call ResizeBuffers, fetch the new buffers and rewrite the two RTVs. The RTV heap itself is kept.](/images/blog/janus/janus_resize.svg)
 
+![Resizing in order: wait for the GPU to go idle, release both back buffer references, call ResizeBuffers, fetch the new buffers and rewrite the two RTVs. The RTV heap itself is kept.](/images/blog/janus/janus_resize_narrow.svg)
+
 &nbsp;
 
 ```cpp
@@ -137,6 +139,8 @@ HLSL is the recipe as I write it. The GPU driver wants it translated into an int
 There is one more stamp. D3D12 only accepts DXIL that a validator has checked and signed. The signature says the code passed the checks and nobody changed it afterwards.
 
 ![An HLSL file in Assets is read into memory, compiled by DXC into DXIL, then checked and signed by the validator. A failure at either step logs the messages and returns nullptr.](/images/blog/janus/janus_shader_path.svg)
+
+![An HLSL file in Assets is read into memory, compiled by DXC into DXIL, then checked and signed by the validator. A failure at either step logs the messages and returns nullptr.](/images/blog/janus/janus_shader_path_narrow.svg)
 
 &nbsp;
 

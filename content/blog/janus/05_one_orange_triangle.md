@@ -14,6 +14,8 @@ Before the GPU can draw anything, it needs three kinds of information. What sepa
 
 ![The root signature and the pipeline state object are created once at startup. Viewport, scissor, render target and topology are recorded on the command list every frame.](/images/blog/janus/janus_pipeline_state.svg)
 
+![The root signature and the pipeline state object are created once at startup. Viewport, scissor, render target and topology are recorded on the command list every frame.](/images/blog/janus/janus_pipeline_state_narrow.svg)
+
 &nbsp;
 
 The expensive things are built up front. The cheap things are recorded again every frame.
@@ -107,6 +109,8 @@ float4 PSMain() : SV_Target
 The rasterizer decides which way a triangle faces from the order of its corners on screen. With the settings above, clockwise is the front, and backs are thrown away before any pixel shading.
 
 ![The triangle's corners are numbered 0 at the top, 1 at the bottom right and 2 at the bottom left, which runs clockwise, so it is front facing. Swapping any two corners would make it counter-clockwise and it would be culled.](/images/blog/janus/janus_winding.svg)
+
+![The triangle's corners are numbered 0 at the top, 1 at the bottom right and 2 at the bottom left, which runs clockwise, so it is front facing. Swapping any two corners would make it counter-clockwise and it would be culled.](/images/blog/janus/janus_winding_narrow.svg)
 
 &nbsp;
 
